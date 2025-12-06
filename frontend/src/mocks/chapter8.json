@@ -1,0 +1,21 @@
+{
+  "number": 8,
+  "title": "Ratio",
+  "subtitle": "Comparing quantities",
+  "sections": [
+    {
+      "id": 1,
+      "section_type": "interactive",
+      "title": "Potion Mixer",
+      "content_html": "<p>Sliders for Blue & Red</p>"
+    },
+    {
+      "id": 2,
+      "section_type": "text",
+      "title": "Examples",
+      "paragraphs": [
+        { "id": 1, "text": "Rice to water ratio is typically 1:2." }
+      ]
+    }
+  ]
+}

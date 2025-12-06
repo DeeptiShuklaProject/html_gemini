@@ -1,0 +1,29 @@
+{
+  "number": 6,
+  "title": "Algebraic Expressions",
+  "subtitle": "Variables & Terms",
+  "sections": [
+    {
+      "id": 1,
+      "section_type": "text",
+      "title": "Visualizing Terms",
+      "paragraphs": [
+        { "id": 1, "text": "An algebraic expression is made up of terms." },
+        { "id": 2, "text": "Think of terms like items in a grocery basket." },
+        { "id": 3, "text": "You can only combine like terms — same variable and same power." }
+      ]
+    },
+    {
+      "id": 2,
+      "section_type": "question",
+      "title": "Combine Like Terms Question",
+      "questions": [
+        {
+          "id": 1,
+          "prompt": "Which of the following terms are 'Like Terms'?",
+          "options": ["3x and 4y", "5x and 5", "2x and 7x", "x and x^2"]
+        }
+      ]
+    }
+  ]
+}

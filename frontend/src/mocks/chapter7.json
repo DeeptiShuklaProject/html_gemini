@@ -1,0 +1,21 @@
+{
+  "number": 7,
+  "title": "Simple Linear Equations",
+  "subtitle": "Balance & Solve",
+  "sections": [
+    {
+      "id": 1,
+      "section_type": "interactive",
+      "title": "The Balance Scale",
+      "content_html": "<p>Interactive balance scale UI goes here</p>"
+    },
+    {
+      "id": 2,
+      "section_type": "text",
+      "title": "Solve for x",
+      "paragraphs": [
+        { "id": 1, "text": "An equation is like a balance scale." }
+      ]
+    }
+  ]
+}
