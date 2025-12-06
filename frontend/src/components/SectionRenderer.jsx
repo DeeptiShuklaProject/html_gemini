@@ -1,80 +1,50 @@
-import TextSection from "./TextSection";
-import QuestionSection from "./QuestionSection";
-import InteractiveSection from "./InteractiveSection";
-
 export default function SectionRenderer({ section }) {
-  const card = "bg-white shadow rounded-lg p-6 mb-6 border";
+  return (
+    <div>
+      <h2 className="text-2xl font-semibold mb-3">{section.title}</h2>
 
-  switch (section.section_type) {
-    case "text":
-      return (
-        <div className={card}>
-          <TextSection section={section} />
+      {/* TEXT SECTION */}
+      {section.section_type === "text" &&
+        section.paragraphs.map(p => (
+          <p key={p.id} className="text-gray-700 leading-relaxed mb-3">
+            {p.text}
+          </p>
+        ))
+      }
+
+      {/* QUESTION SECTION */}
+      {section.section_type === "question" && (
+        <div>
+          <p className="font-medium text-gray-800 mb-2">
+            {section.questions[0].prompt}
+          </p>
+          <ul className="list-disc ml-6 text-gray-700">
+            {section.questions[0].options.map((o, i) => (
+              <li key={i}>{o}</li>
+            ))}
+          </ul>
         </div>
-      );
+      )}
 
-    case "question":
-      return (
-        <div className={card + " bg-blue-50"}>
-          <QuestionSection section={section} />
+      {/* INTERACTIVE, SLIDERS, DRAGDROP, ANIMATION */}
+      {["interactive","balance_scale","sliders","dragdrop","animation"].includes(section.section_type) && (
+        <div
+          className="mt-4 p-4 bg-gray-100 border rounded-lg text-gray-700"
+          dangerouslySetInnerHTML={{ __html: section.content_html }}
+        />
+      )}
+
+      {/* QUIZ */}
+      {section.section_type === "quiz" && (
+        <div className="mt-4">
+          <p className="font-medium">{section.questions[0].prompt}</p>
+          <ul className="list-disc ml-6">
+            {section.questions[0].options.map((o, i) => (
+              <li key={i}>{o}</li>
+            ))}
+          </ul>
         </div>
-      );
-
-    case "interactive":
-      return (
-        <div className={card + " bg-orange-50"}>
-          <InteractiveSection section={section} />
-        </div>
-      );
-
-    case "balance_scale":
-      return (
-        <div className={card + " bg-yellow-50"}>
-          <h3 className="text-xl font-semibold mb-2">{section.title}</h3>
-          <div dangerouslySetInnerHTML={{ __html: section.content_html }} />
-        </div>
-      );
-
-    case "dragdrop":
-      return (
-        <div className={card + " bg-green-50"}>
-          <h3 className="text-xl font-semibold mb-2">{section.title}</h3>
-          <div dangerouslySetInnerHTML={{ __html: section.content_html }} />
-        </div>
-      );
-
-    case "sliders":
-      return (
-        <div className={card + " bg-purple-50"}>
-          <h3 className="text-xl font-semibold mb-2">{section.title}</h3>
-          <div dangerouslySetInnerHTML={{ __html: section.content_html }} />
-        </div>
-      );
-
-    case "quiz":
-      return (
-        <div className={card + " bg-pink-50"}>
-          <h3 className="text-xl font-semibold mb-2">{section.title}</h3>
-          <div>
-            <p className="font-medium">{section.questions[0].prompt}</p>
-            <ul className="list-disc ml-6 mt-2">
-              {section.questions[0].options.map((o, i) => (
-                <li key={i}>{o}</li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      );
-
-    case "animation":
-      return (
-        <div className={card + " bg-indigo-50"}>
-          <h3 className="text-xl font-semibold mb-2">{section.title}</h3>
-          <div dangerouslySetInnerHTML={{ __html: section.content_html }} />
-        </div>
-      );
-
-    default:
-      return null;
-  }
+      )}
+    </div>
+  );
 }
