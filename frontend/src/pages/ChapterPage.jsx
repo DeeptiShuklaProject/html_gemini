@@ -1,7 +1,6 @@
 import { useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 import axios from "axios";
-
 import Sidebar from "../components/Sidebar";
 import ChapterRenderer from "../components/ChapterRenderer";
 
@@ -16,18 +15,17 @@ export default function ChapterPage() {
       .catch(err => console.error(err));
   }, [number]);
 
-  if (!chapter) return <p className="p-4">Loading...</p>;
+  if (!chapter) return <p className="p-4 text-lg">Loading...</p>;
 
   return (
     <div className="flex min-h-screen bg-gray-50">
-
-      {/* LEFT SIDEBAR */}
+      
+      {/* Sidebar */}
       <Sidebar chapter={chapter} />
 
-      {/* RIGHT CONTENT */}
       <div className="flex-1 p-10">
-        <h1 className="text-3xl font-bold mb-2">{chapter.title}</h1>
-        <p className="text-gray-600 mb-6">{chapter.subtitle}</p>
+        <h1 className="text-4xl font-semibold mb-1">{chapter.title}</h1>
+        <p className="text-gray-600 mb-8">{chapter.subtitle}</p>
 
         <ChapterRenderer chapter={chapter} />
       </div>

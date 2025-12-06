@@ -1,31 +1,21 @@
-import { Link } from "react-router-dom";
-
 export default function Sidebar({ chapter }) {
+  if (!chapter) return null;
+
+  const sections = chapter.sections || [];
+
   return (
-    <aside className="w-64 bg-white border-r p-6">
+    <aside className="w-64 p-4 border-r bg-white">
       <h2 className="text-xl font-bold mb-4">Chapters</h2>
 
-      <nav className="space-y-2">
+      <h3 className="text-lg font-semibold mb-2">{chapter.title}</h3>
 
-        {chapter.previous && (
-          <Link
-            to={`/chapter/${chapter.previous}`}
-            className="block text-blue-600 hover:underline"
-          >
-            ◀ Previous Chapter
-          </Link>
-        )}
-
-        {chapter.next && (
-          <Link
-            to={`/chapter/${chapter.next}`}
-            className="block text-blue-600 hover:underline"
-          >
-            Next Chapter ▶
-          </Link>
-        )}
-
-      </nav>
+      <ul className="space-y-2">
+        {sections.map((sec) => (
+          <li key={sec.id} className="text-blue-600 hover:underline cursor-pointer">
+            {sec.title}
+          </li>
+        ))}
+      </ul>
     </aside>
   );
 }

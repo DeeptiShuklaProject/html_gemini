@@ -1,0 +1,54 @@
+/* frontend/src/stories/storybook.css
+   A light modern layout for story content. Tweak as you like.
+*/
+
+body {
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: #f6f7fb;
+  color: #111827;
+  margin: 0;
+  padding: 0;
+}
+
+/* Story content container: center and narrow */
+.sb-show-main {
+  padding: 40px 48px;
+  box-sizing: border-box;
+}
+
+.sbdocs-wrapper, .sbdocs {
+  max-width: 960px;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 10px;
+  padding: 36px;
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
+}
+
+/* headings */
+h1, h2, h3 {
+  font-family: "Georgia", "Times New Roman", serif;
+  color: #0f172a;
+}
+
+h1 { font-size: 2.25rem; margin-bottom: 12px; }
+h2 { font-size: 1.5rem; margin-top: 28px; }
+
+/* section card appearance */
+.section-card {
+  background: #fbfdff;
+  border-left: 4px solid #60a5fa;
+  padding: 16px;
+  margin: 14px 0;
+  border-radius: 8px;
+}
+
+/* question option look */
+.question-option {
+  display: inline-block;
+  border: 1px solid #e5e7eb;
+  padding: 6px 10px;
+  margin: 6px;
+  border-radius: 6px;
+  background: #fff;
+}
